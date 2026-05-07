@@ -8,7 +8,7 @@ const sampleSpots = [
     trainingDate: "2025-07-15 10:00",
     description: "One-on-one boxing session with Mike Tyson. Learn footwork, jabs, and defense.",
     location: "Las Vegas Training Center, Nevada",
-    tokenURI: "ipfs://YOUR_IPFS_CID_1",
+    tokenURI: "",
     startingBid: ethers.parseEther("0.01"),
   },
   {
@@ -16,7 +16,7 @@ const sampleSpots = [
     trainingDate: "2025-07-20 14:00",
     description: "Exclusive tennis coaching session with Serena Williams. Serving techniques and rally drills.",
     location: "Wimbledon Practice Courts, London",
-    tokenURI: "ipfs://YOUR_IPFS_CID_2",
+    tokenURI: "",
     startingBid: ethers.parseEther("0.015"),
   },
   {
@@ -24,7 +24,7 @@ const sampleSpots = [
     trainingDate: "2025-07-25 09:00",
     description: "Football training with CR7. Shooting, dribbling and fitness routines.",
     location: "Al Nassr Training Facility, Riyadh",
-    tokenURI: "ipfs://YOUR_IPFS_CID_3",
+    tokenURI: "",
     startingBid: ethers.parseEther("0.02"),
   },
 ];

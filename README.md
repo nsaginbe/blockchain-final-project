@@ -22,7 +22,6 @@ gym-auction/
 │   │   ├── hooks/
 │   │   │   ├── useWallet.js    ← MetaMask logic
 │   │   │   ├── useContract.js  ← Contract interactions
-│   │   │   └── useNFTStorage.js← IPFS upload
 │   │   ├── contract/
 │   │   │   └── contractConfig.js ← ABI + address
 │   │   └── App.js
@@ -83,18 +82,7 @@ Open `frontend/src/contract/contractConfig.js` and:
 1. Paste the deployed contract address into `CONTRACT_ADDRESS`
 2. Copy the full ABI from `artifacts/contracts/GymAuction.sol/GymAuction.json` → `abi` field and paste into `CONTRACT_ABI`
 
-### Step 6 - Setup Pinata (for IPFS images)
-
-1. Go to https://pinata.cloud and create an account
-2. Create an API key and copy the JWT
-3. Create `frontend/.env` from `frontend/.env.example`
-4. Paste the JWT into `frontend/.env`:
-```env
-REACT_APP_PINATA_JWT=your_pinata_jwt
-```
-5. Restart the frontend after changing `.env`
-
-### Step 7 - Run Frontend
+### Step 6 - Run Frontend
 
 ```bash
 cd frontend
@@ -104,11 +92,11 @@ npm start
 
 Open http://localhost:3000
 
-### Step 8 - Mint NFTs (optional via script)
+### Step 7 - Mint NFTs (optional via script)
 
 Edit `scripts/mint.js`:
 1. Set `CONTRACT_ADDRESS` to your deployed address
-2. Replace `ipfs://YOUR_IPFS_CID_*` with real IPFS URIs (or leave as placeholder)
+2. Sample metadata URI is intentionally empty; no image/IPFS storage is used
 
 ```bash
 npx hardhat run scripts/mint.js --network sepolia
@@ -126,7 +114,6 @@ Or use the **Owner Panel** in the frontend UI to mint directly.
 | Auction bidding | Users can place higher bids |
 | Auto-close | Auction closes after 24h of no bids |
 | Manual close | Owner can end auction anytime |
-| IPFS storage | Images stored on nft.storage |
 | MetaMask auth | Wallet-based authentication |
 | Owner panel | Mint new NFTs from the UI |
 

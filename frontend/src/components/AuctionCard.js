@@ -15,7 +15,7 @@ export default function AuctionCard({ spot, account, isOwner, onBid, onEndAuctio
 
   const handleBid = async () => {
     if (!bidAmount || parseFloat(bidAmount) <= parseFloat(spot.highestBid)) {
-      alert(`Ставка должна быть выше ${spot.highestBid} ETH`);
+      alert(`Bid must be higher than ${spot.highestBid} ETH`);
       return;
     }
     setBidding(true);
@@ -26,27 +26,18 @@ export default function AuctionCard({ spot, account, isOwner, onBid, onEndAuctio
 
   return (
     <div style={styles.card}>
-      {/* Image */}
-      <div style={styles.imageWrapper}>
-        {spot.image ? (
-          <img src={spot.image} alt={spot.coachName} style={styles.image} />
-        ) : (
-          <div style={styles.imagePlaceholder}>
-            <span style={{ fontSize: "48px" }}>🏅</span>
-            <span style={{ color: "#8892b0", fontSize: "13px" }}>No image</span>
-          </div>
-        )}
-        <div style={{ ...styles.badge, background: isActive ? (isExpired ? "#f39c12" : "#27ae60") : "#e94560" }}>
-          {spot.sold ? "SOLD" : spot.auctionEnded ? "ENDED" : isExpired ? "EXPIRING" : "LIVE"}
-        </div>
-        <div style={styles.tokenBadge}>#{spot.tokenId}</div>
-      </div>
-
-      {/* Body */}
       <div style={styles.body}>
-        <h3 style={styles.coach}>{spot.coachName}</h3>
-        <p style={styles.meta}>📅 {spot.trainingDate}</p>
-        <p style={styles.meta}>📍 {spot.location}</p>
+        <div style={styles.headerRow}>
+          <h3 style={styles.coach}>{spot.coachName}</h3>
+          <span style={styles.tokenBadge}>#{spot.tokenId}</span>
+        </div>
+
+        <span style={{ ...styles.badge, background: isActive ? (isExpired ? "#f39c12" : "#27ae60") : "#e94560" }}>
+          {spot.sold ? "SOLD" : spot.auctionEnded ? "ENDED" : isExpired ? "EXPIRING" : "LIVE"}
+        </span>
+
+        <p style={styles.meta}>Date: {spot.trainingDate}</p>
+        <p style={styles.meta}>Location: {spot.location}</p>
         <p style={styles.description}>{spot.description}</p>
 
         <div style={styles.bidInfo}>
@@ -60,13 +51,12 @@ export default function AuctionCard({ spot, account, isOwner, onBid, onEndAuctio
           </div>
           {isActive && !isExpired && (
             <div style={styles.bidRow}>
-              <span style={styles.bidLabel}>⏱ Time left</span>
+              <span style={styles.bidLabel}>Time left</span>
               <span style={{ color: "#64ffda", fontWeight: 600 }}>{timeLeft}</span>
             </div>
           )}
         </div>
 
-        {/* Bid input */}
         {isActive && account && account.toLowerCase() !== spot.seller.toLowerCase() && (
           <div style={styles.bidInputArea}>
             <input
@@ -88,23 +78,21 @@ export default function AuctionCard({ spot, account, isOwner, onBid, onEndAuctio
           </div>
         )}
 
-        {/* Auto-finalize button */}
         {isActive && isExpired && account && (
           <button
             onClick={() => onAutoFinalize(spot.tokenId)}
             style={styles.finalizeBtn}
           >
-            ⏰ Finalize (24h passed)
+            Finalize (24h passed)
           </button>
         )}
 
-        {/* Owner controls */}
         {isOwner && isActive && (
           <button
             onClick={() => onEndAuction(spot.tokenId)}
             style={styles.endBtn}
           >
-            🔒 End Auction (Owner)
+            End Auction (Owner)
           </button>
         )}
 
@@ -137,21 +125,11 @@ const styles = {
     flexDirection: "column",
     transition: "transform 0.2s",
   },
-  imageWrapper: { position: "relative", height: "200px", background: "#0f3460" },
-  image: { width: "100%", height: "100%", objectFit: "cover" },
-  imagePlaceholder: {
-    width: "100%",
-    height: "100%",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "8px",
-  },
+  body: { padding: "20px", display: "flex", flexDirection: "column", gap: "10px" },
+  headerRow: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px" },
+  coach: { margin: 0, color: "#e94560", fontSize: "20px", fontWeight: "700" },
   badge: {
-    position: "absolute",
-    top: "12px",
-    left: "12px",
+    alignSelf: "flex-start",
     padding: "4px 10px",
     borderRadius: "20px",
     color: "#fff",
@@ -160,17 +138,13 @@ const styles = {
     letterSpacing: "1px",
   },
   tokenBadge: {
-    position: "absolute",
-    top: "12px",
-    right: "12px",
+    flexShrink: 0,
     background: "rgba(0,0,0,0.6)",
     color: "#ccd6f6",
     padding: "4px 10px",
     borderRadius: "20px",
     fontSize: "12px",
   },
-  body: { padding: "20px", display: "flex", flexDirection: "column", gap: "10px" },
-  coach: { margin: 0, color: "#e94560", fontSize: "20px", fontWeight: "700" },
   meta: { margin: 0, color: "#8892b0", fontSize: "13px" },
   description: { color: "#ccd6f6", fontSize: "14px", lineHeight: "1.5", margin: 0 },
   bidInfo: {
@@ -181,13 +155,14 @@ const styles = {
     flexDirection: "column",
     gap: "6px",
   },
-  bidRow: { display: "flex", justifyContent: "space-between", alignItems: "center" },
+  bidRow: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" },
   bidLabel: { color: "#8892b0", fontSize: "13px" },
   bidValue: { color: "#64ffda", fontWeight: "700", fontSize: "16px" },
   bidder: { color: "#ccd6f6", fontFamily: "monospace", fontSize: "13px" },
   bidInputArea: { display: "flex", gap: "8px" },
   input: {
     flex: 1,
+    minWidth: 0,
     background: "#0f3460",
     border: "1px solid #1a4a8a",
     borderRadius: "8px",

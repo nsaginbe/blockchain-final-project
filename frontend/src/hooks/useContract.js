@@ -21,20 +21,6 @@ export function useContract(signer, provider) {
       const spots = await Promise.all(
         ids.map(async (id) => {
           const spot = await contract.getSpot(id);
-          let uri = "";
-          let image = "";
-          try {
-            uri = await contract.tokenURI(id);
-            // Convert ipfs:// to https gateway
-            const gatewayUri = uri.replace("ipfs://", "https://nftstorage.link/ipfs/");
-            const res = await fetch(gatewayUri);
-            const meta = await res.json();
-            image = meta.image
-              ? meta.image.replace("ipfs://", "https://nftstorage.link/ipfs/")
-              : "";
-          } catch {
-            image = "";
-          }
           return {
             tokenId: Number(spot.tokenId),
             coachName: spot.coachName,
@@ -47,7 +33,6 @@ export function useContract(signer, provider) {
             lastBidTime: Number(spot.lastBidTime),
             auctionEnded: spot.auctionEnded,
             sold: spot.sold,
-            image,
           };
         })
       );

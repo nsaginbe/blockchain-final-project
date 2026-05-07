@@ -1,8 +1,6 @@
 import React, { useState } from "react";
-import { useNFTStorage } from "../hooks/useNFTStorage";
 
 export default function MintForm({ onMint, loading }) {
-  const { uploadMetadata, uploading, uploadError } = useNFTStorage();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({
     coachName: "",
@@ -10,34 +8,18 @@ export default function MintForm({ onMint, loading }) {
     description: "",
     location: "",
     startingBid: "0.01",
-    image: null,
   });
   const [success, setSuccess] = useState(false);
 
   const handleChange = (e) => {
-    const { name, value, files } = e.target;
-    setForm((prev) => ({ ...prev, [name]: files ? files[0] : value }));
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async () => {
     if (!form.coachName || !form.trainingDate || !form.startingBid) {
-      alert("Заполни все обязательные поля");
+      alert("Fill in all required fields");
       return;
-    }
-
-    let tokenURI = "ipfs://placeholder";
-
-    if (form.image) {
-      const uri = await uploadMetadata({
-        name: `Training with ${form.coachName}`,
-        description: form.description,
-        image: form.image,
-        coachName: form.coachName,
-        trainingDate: form.trainingDate,
-        location: form.location,
-      });
-      if (!uri) return;
-      tokenURI = uri;
     }
 
     const ok = await onMint({
@@ -45,13 +27,13 @@ export default function MintForm({ onMint, loading }) {
       trainingDate: form.trainingDate,
       description: form.description,
       location: form.location,
-      tokenURI,
+      tokenURI: "",
       startingBid: form.startingBid,
     });
 
     if (ok) {
       setSuccess(true);
-      setForm({ coachName: "", trainingDate: "", description: "", location: "", startingBid: "0.01", image: null });
+      setForm({ coachName: "", trainingDate: "", description: "", location: "", startingBid: "0.01" });
       setTimeout(() => setSuccess(false), 3000);
     }
   };
@@ -60,7 +42,7 @@ export default function MintForm({ onMint, loading }) {
     return (
       <div style={{ textAlign: "center", margin: "24px 0" }}>
         <button onClick={() => setOpen(true)} style={styles.openBtn}>
-          ➕ Mint New Training Spot NFT
+          Mint New Training Spot NFT
         </button>
       </div>
     );
@@ -69,12 +51,11 @@ export default function MintForm({ onMint, loading }) {
   return (
     <div style={styles.form}>
       <div style={styles.formHeader}>
-        <h3 style={styles.formTitle}>🏋️ Mint New Training Spot</h3>
-        <button onClick={() => setOpen(false)} style={styles.closeBtn}>✕</button>
+        <h3 style={styles.formTitle}>Mint New Training Spot</h3>
+        <button onClick={() => setOpen(false)} style={styles.closeBtn}>x</button>
       </div>
 
-      {success && <div style={styles.success}>✅ NFT успешно создан!</div>}
-      {uploadError && <div style={styles.error}>{uploadError}</div>}
+      {success && <div style={styles.success}>NFT created successfully.</div>}
 
       <div style={styles.grid}>
         <label style={styles.label}>Coach Name *</label>
@@ -91,17 +72,14 @@ export default function MintForm({ onMint, loading }) {
 
         <label style={styles.label}>Starting Bid (ETH) *</label>
         <input name="startingBid" type="number" step="0.001" min="0.001" value={form.startingBid} onChange={handleChange} style={styles.input} />
-
-        <label style={styles.label}>Image (uploaded to IPFS)</label>
-        <input name="image" type="file" accept="image/*" onChange={handleChange} style={{ ...styles.input, padding: "8px" }} />
       </div>
 
       <button
         onClick={handleSubmit}
-        disabled={loading || uploading}
+        disabled={loading}
         style={styles.mintBtn}
       >
-        {uploading ? "Uploading to IPFS..." : loading ? "Minting..." : "Mint NFT"}
+        {loading ? "Minting..." : "Mint NFT"}
       </button>
     </div>
   );
@@ -156,5 +134,4 @@ const styles = {
     fontSize: "15px",
   },
   success: { background: "#1a4a1a", color: "#64ffda", padding: "10px", borderRadius: "8px", marginBottom: "16px" },
-  error: { background: "#4a1a1a", color: "#e94560", padding: "10px", borderRadius: "8px", marginBottom: "16px" },
 };

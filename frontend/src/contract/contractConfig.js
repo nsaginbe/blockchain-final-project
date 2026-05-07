@@ -5,7 +5,7 @@
 //    (поле "abi") и вставь в CONTRACT_ABI
 // ============================================================
 
-export const CONTRACT_ADDRESS = "0x6BC9eA5747E14A18ef74cdd149346Ad556Ef6D64";
+export const CONTRACT_ADDRESS = "0xC03D5FEAe6120B9e527d9e9F3d3145436380b09b";
 
 export const CONTRACT_ABI = [
     {
